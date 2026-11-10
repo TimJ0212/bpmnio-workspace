@@ -1,0 +1,62 @@
+[hidden] { display: none !important; }
+.tree-actions { display: flex; gap: 5px; margin-bottom: 8px; }
+.tree-actions button { padding: 6px 8px; font-size: 11px; background: transparent; }
+.tree-actions button:first-child { flex: 1; text-align: left; }
+
+#drop-overlay { position: fixed; inset: 12px; z-index: 200; pointer-events: none; display: grid; place-items: center; border: 2px dashed #43835a; border-radius: 14px; background: #f4f9efc9; }
+#drop-overlay > div { text-align: center; padding: 28px; border: 1px solid #c8d8be; border-radius: 12px; background: #fafbf8f5; box-shadow: 0 12px 40px #1829231a; max-width: calc(100vw - 48px); overflow-wrap: anywhere; }
+#drop-overlay h2 { font-size: 27px; letter-spacing: -.6px; }
+#drop-overlay p { color: #446c3e; }
+#drop-overlay small { color: #788671; }
+.tree-entry.drop-target { background: #c6dfb4; outline: 2px solid #43835a; outline-offset: -2px; }
+.drop-hint { display: block; font-size: 10px; letter-spacing: 0; line-height: 1.6; margin-bottom: 12px; color: #6a7b61; }
+.import-errors { background: #fff4e5; color: #825a22; border-top: 1px solid #ebd8ba; padding: 12px 20px; font-size: 12px; max-height: 160px; overflow: auto; }
+.import-errors button { float: right; margin-left: 16px; padding: 3px 7px; }
+.import-errors ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+
+.toolbar { flex-wrap: wrap; }
+.toolbar > div { flex-wrap: wrap; }
+.toolbar button[aria-pressed="true"] { background: #dce7d6; border-color: #adc4a5; }
+#code-panel { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fafbf8; }
+.code-caption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 16px; font-size: 11px; color: #73816c; border-bottom: 1px solid #e1e6dc; }
+.code-body { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+#xml-source, #line-numbers { font: 13px/1.65 Consolas, 'Cascadia Code', monospace; tab-size: 2; padding: 16px; margin: 0; border: 0; border-radius: 0; }
+#xml-source { flex: 1; min-width: 0; resize: none; white-space: pre; overflow: auto; background: #fafbf8; color: #263a32; outline-offset: -3px; }
+#line-numbers { width: 64px; flex-shrink: 0; text-align: right; overflow: hidden; color: #93a18c; background: #f0f3ee; user-select: none; }
+#code-error { margin: 0; padding: 12px 16px; background: #fff0e9; color: #8d3b2c; border-top: 1px solid #e5c4b9; font: 12px/1.6 Consolas, monospace; white-space: pre-wrap; max-height: 30%; overflow: auto; }
+#file-menu { position: fixed; z-index: 100; background: #fff; border: 1px solid #dce2d9; border-radius: 8px; padding: 5px; box-shadow: 0 12px 36px #18292326; min-width: min(250px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); overflow: auto; }
+#file-menu button { display: block; width: 100%; padding: 10px 12px; border: 0; text-align: left; font-size: 12px; background: transparent; white-space: normal; }
+#file-menu button:focus { background: #e7eee1; outline-offset: -2px; }
+
+.viewbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 24px;
+  border-bottom: 1px solid #e1e6dc;
+  background: #f0f3ee;
+  flex-shrink: 0;
+}
+.view-controls { display: flex; gap: 5px; flex-shrink: 0; }
+.viewbar button { font-size: 11px; padding: 7px 10px; background: transparent; }
+.viewbar button[aria-pressed="true"] { background: #dce7d6; border-color: #adc4a5; }
+.viewbar button[aria-expanded="false"] { color: #7d8876; border-style: dashed; }
+#compact-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #778571; font-size: 11px; }
+#compact-title.unsaved { color: #92701e; }
+.recent-folder { margin-top: 7px; text-align: left; overflow: hidden; text-overflow: ellipsis; background: transparent; font-size: 11px; color: #6a7b61; }
+dialog { color: #263a32; background: #fafbf8; border: 1px solid #dce2d9; border-radius: 14px; padding: 30px; width: min(590px, calc(100vw - 32px)); max-height: calc(100vh - 48px); box-shadow: 0 24px 80px #18292333; }
+dialog::backdrop { background: #18292370; }
+dialog h2 { font-size: 26px; letter-spacing: -.7px; margin: 8px 30px 24px 0; }
+dialog p { font-size: 12px; color: #73816c; line-height: 1.8; }
+.dialog-close { position: absolute; top: 16px; right: 16px; }
+.shortcuts-list { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px 24px; font-size: 12px; margin: 0 0 26px; }
+.shortcuts-list dd { margin: 0; color: #607553; font-size: 11px; text-align: right; }
+@media (max-width: 1000px) { .viewbar { padding: 8px 10px; gap: 8px; } }
+@media (max-width: 700px) {
+  .viewbar { flex-wrap: wrap; }
+  #compact-title { order: 3; flex-basis: 100%; }
+  .viewbar > .view-controls:last-child { margin-left: auto; }
+  .shortcuts-list { grid-template-columns: 1fr; gap: 7px; }
+  .shortcuts-list dd { text-align: left; margin-bottom: 10px; }
+  dialog { padding: 24px; }
+}

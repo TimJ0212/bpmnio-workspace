@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#182923" />
+    <title>BPMN Lokal</title>
+  </head>
+  <body>
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><span class="brand-icon">◇</span><div>BPMN <strong>Lokal</strong><small>Dein kleiner Prozess-Workspace</small></div></div>
+      <button id="open-folder" class="primary">Ordner öffnen</button>
+      <button id="recent-folder" class="recent-folder" hidden></button>
+      <div class="workspace-title"><span id="folder-name">KEIN ORDNER GEÖFFNET</span><button id="refresh" class="icon" title="Dateiliste aktualisieren" aria-label="Dateiliste aktualisieren" disabled>↻</button></div>
+      <input id="filter" type="search" placeholder="Dateien filtern …" aria-label="Dateien filtern" />
+      <div class="file-actions"><button id="new-file" disabled>+ BPMN-Datei</button><button id="new-folder" disabled>+ Ordner</button></div>
+      <div class="tree-actions" role="group" aria-label="Dateibaum navigieren"><button id="reveal-file" title="Aktuelle Datei im Dateibaum anzeigen" disabled>Aktuelle Datei</button><button id="expand-all" title="Alle Ordner aufklappen" aria-label="Alle Ordner aufklappen" disabled>⊞</button><button id="collapse-all" title="Alle Ordner zuklappen und Filter leeren" aria-label="Alle Ordner zuklappen" disabled>⊟</button></div>
+      <nav id="tree" aria-label="BPMN-Dateien"><p class="tree-hint">Wähle einen lokalen Ordner.<br>Deine Dateien bleiben auf deinem Rechner.</p></nav>
+      <footer><span class="drop-hint">BPMN-Dateien zum Importieren hierher ziehen.</span>LOKAL GESPEICHERT. EINFACH MODELLIERT.<br><a href="https://bpmn.io/toolkit/bpmn-js/" target="_blank" rel="noreferrer">Mit bpmn-js</a></footer>
+    </aside>
+    <main>
+      <header id="document-header"><div class="document"><span class="eyebrow">BPMN WORKSPACE</span><h1 id="file-name">Platz für deine Prozesse.</h1><span id="file-path">Ordner öffnen und loslegen.</span></div><span id="save-state" class="badge">Bereit</span></header>
+      <div class="viewbar" role="toolbar" aria-label="Ansicht">
+        <div class="view-controls">
+          <button id="toggle-sidebar" aria-controls="sidebar" aria-expanded="true" title="Sidebar ein-/ausblenden (Strg+Alt+B)">◧ Dateien</button>
+          <button id="toggle-header" aria-controls="document-header" aria-expanded="true" title="Header ein-/ausblenden (Strg+Alt+H)">Header</button>
+          <button id="focus-mode" aria-pressed="false" title="Fokusmodus (Strg+Alt+M)">Fokus</button>
+        </div>
+        <span id="compact-title" title="Keine Datei geöffnet">Keine Datei geöffnet</span>
+        <div class="view-controls"><button id="fullscreen" aria-pressed="false">Vollbild</button><button id="help" aria-haspopup="dialog" title="Tastenkürzel und Hilfe">?</button></div>
+      </div>
+      <div class="toolbar"><div><button id="save" class="primary" disabled>Speichern <kbd>Strg S</kbd></button><button id="undo" title="Rückgängig (Strg+Z)" disabled>↶ Rückgängig</button><button id="redo" title="Wiederholen (Strg+Umschalt+Z)" disabled>↷</button></div><div><button id="diagram-mode" aria-pressed="true" disabled>Diagramm</button><button id="code-mode" aria-pressed="false" disabled>&lt;/&gt; XML</button><button id="fit" disabled>Einpassen</button><button id="zoom-out" aria-label="Verkleinern" disabled>−</button><button id="zoom-in" aria-label="Vergrößern" disabled>+</button><button id="export" disabled>SVG exportieren</button></div></div>
+      <div id="editor-area"><div id="canvas"></div><section id="code-panel" aria-label="XML-Code-Editor" hidden><div class="code-caption"><span>BPMN XML · Änderungen werden beim Speichern oder Wechsel zum Diagramm geprüft.</span><span id="code-position">Zeile 1, Spalte 1</span></div><div class="code-body"><pre id="line-numbers" aria-hidden="true">1</pre><textarea id="xml-source" aria-label="BPMN XML bearbeiten" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off"></textarea></div><p id="code-error" role="alert" hidden></p></section><section id="welcome"><div class="welcome-mark">◇</div><span class="eyebrow">WENIG DRUMHERUM. MEHR PROZESS.</span><h2>Dein Diagramm.<br>Dein Dateisystem.</h2><p>Öffne einen Ordner und bearbeite deine BPMN-Dateien direkt hier. Ohne Upload, ohne Konto.</p><button id="welcome-open" class="primary">Lokalen Ordner auswählen ↗</button><p class="browser-note">Für Chrome und Edge · Speichern mit Strg+S</p></section></div>
+      <aside id="import-errors" class="import-errors" aria-label="Import-Hinweise" hidden><button id="dismiss-import-errors" aria-label="Import-Hinweise schließen">✕</button><strong>Diese Dateien wurden nicht importiert:</strong><ul id="import-error-list"></ul></aside>
+      <div class="statusbar"><span id="status" role="status" aria-live="polite">Bereit. Wähle einen Ordner, um zu starten.</span><span>BPMN 2.0 · lokal</span></div>
+    </main>
+    <div id="file-menu" role="menu" aria-label="Dateiaktionen" hidden></div>
+    <div id="drop-overlay" hidden><div><span class="welcome-mark">⇣</span><h2>BPMN-Dateien ablegen</h2><p id="drop-target-name"></p><small>.bpmn / .bpmn20.xml · Auch mehrere Dateien · Originale bleiben erhalten</small></div></div>
+    <dialog id="shortcuts" aria-labelledby="shortcuts-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Hilfe schließen">✕</button></form>
+      <h2 id="shortcuts-title">Ein paar Abkürzungen.</h2>
+      <dl class="shortcuts-list">
+        <dt>Speichern</dt><dd>Strg + S</dd>
+        <dt>Rückgängig / Wiederholen</dt><dd>Strg + Z / Strg + Umschalt + Z</dd>
+        <dt>Sidebar ein-/ausblenden</dt><dd>Strg + Alt + B</dd>
+        <dt>Header ein-/ausblenden</dt><dd>Strg + Alt + H</dd>
+        <dt>Fokusmodus</dt><dd>Strg + Alt + M</dd>
+        <dt>Dateien filtern</dt><dd>Strg + P</dd>
+        <dt>Erstes Filterergebnis öffnen</dt><dd>Enter</dd>
+        <dt>Datei in der Sidebar umbenennen</dt><dd>F2</dd>
+        <dt>Hilfe schließen / Vollbild verlassen</dt><dd>Esc</dd>
+      </dl>
+      <p>Diagramm zuerst anklicken, um die Modellierungs-Tastenkürzel zu nutzen. Beschriftungen änderst du per Doppelklick. Auf dem Mac ersetzt ⌘ die Strg-Taste.</p>
+      <p>Im Dateifilter öffnet Enter den ersten Treffer, Pfeil nach unten fokussiert ihn und Esc leert den Filter. „Aktuelle Datei“ zeigt die geöffnete Datei auch in verschachtelten Ordnern. Rechtsklick auf eine Datei bietet unter anderem Umbenennen und Duplizieren.</p>
+      <p>Änderungen werden automatisch gespeichert, auch beim Dateiwechsel. Falls beim Schließen eine Warnung erscheint, abbrechen und auf „Gespeichert“ warten oder den angezeigten Fehler beheben.</p>
+      <p>Ansichtseinstellungen werden in diesem Browser gespeichert. Der letzte Ordner lässt sich nach dem Neustart über die Sidebar erneut öffnen; der Browser kann dabei erneut um Zugriff bitten.</p>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
