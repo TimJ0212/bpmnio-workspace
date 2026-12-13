@@ -10,9 +10,9 @@
 #drop-overlay small { color: #788671; }
 .tree-entry.drop-target { background: #c6dfb4; outline: 2px solid #43835a; outline-offset: -2px; }
 .drop-hint { display: block; font-size: 10px; letter-spacing: 0; line-height: 1.6; margin-bottom: 12px; color: #6a7b61; }
-.import-errors { background: #fff4e5; color: #825a22; border-top: 1px solid #ebd8ba; padding: 12px 20px; font-size: 12px; max-height: 160px; overflow: auto; }
-.import-errors button { float: right; margin-left: 16px; padding: 3px 7px; }
-.import-errors ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; overflow-wrap: anywhere; }
+.file-errors { background: #fff4e5; color: #825a22; border-top: 1px solid #ebd8ba; padding: 12px 20px; font-size: 12px; max-height: 160px; overflow: auto; }
+.file-errors button { float: right; margin-left: 16px; padding: 3px 7px; }
+.file-errors ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.6; overflow-wrap: anywhere; }
 
 .toolbar { flex-wrap: wrap; }
 .toolbar > div { flex-wrap: wrap; }

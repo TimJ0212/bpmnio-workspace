@@ -1,4 +1,5 @@
 import Modeler from 'bpmn-js/lib/Modeler';
+import Viewer from 'bpmn-js/lib/Viewer';
 import 'bpmn-js/dist/assets/diagram-js.css';
 import 'bpmn-js/dist/assets/bpmn-js.css';
 import 'bpmn-js/dist/assets/bpmn-font/css/bpmn.css';
@@ -10,9 +11,11 @@ import { readLayout, storeLayout, lastFolder } from './preferences.js';
 import { validateSource, sourcePosition } from './source.js';
 import { importBpmnFiles } from './import-files.js';
 import { createAutosave } from './autosave.js';
+import { download, exportDirectory, exportName, renderExport, withExportViewer } from './export.js';
 
 const $ = (id) => document.getElementById(id);
 const modeler = new Modeler({ container: '#canvas' });
+const exportFormats = ['svg', 'png', 'pdf'];
 let root, current, selectedFolder, entries = [], dirty = false, importing = false, busy = false, revision = 0;
 const expanded = new Set();
 let recentFolder;
@@ -62,7 +65,8 @@ function update() {
   $('save-state').classList.toggle('dirty', dirty);
   document.title = `${dirty ? '• ' : ''}${current ? current.name + ' — ' : ''}BPMN Lokal`;
   for (const id of ['save', 'diagram-mode', 'code-mode']) $(id).disabled = !current || busy;
-  for (const id of ['fit', 'zoom-out', 'zoom-in', 'export']) $(id).disabled = !current || busy || editorMode === 'code';
+  for (const id of ['fit', 'zoom-out', 'zoom-in']) $(id).disabled = !current || busy || editorMode === 'code';
+  for (const format of exportFormats) $(`export-${format}`).disabled = !current || busy;
   $('undo').disabled = !current || busy || editorMode === 'code' || !modeler.get('commandStack').canUndo();
   $('redo').disabled = !current || busy || editorMode === 'code' || !modeler.get('commandStack').canRedo();
   $('xml-source').readOnly = busy;
@@ -306,6 +310,7 @@ async function openWorkspace(handle) {
   $('file-name').textContent = 'Datei auswählen oder neu anlegen';
   $('file-path').textContent = root.name;
   $('welcome').hidden = false;
+  $('export-errors').hidden = true;
   renderTree(); status('Ordner geöffnet. Wähle links eine BPMN-Datei oder lege eine neue an.');
   showRecentFolder(handle);
   try { await lastFolder(handle); }
@@ -417,6 +422,35 @@ document.addEventListener('drop', event => {
 document.addEventListener('dragend', clearDrop);
 window.addEventListener('blur', clearDrop);
 $('dismiss-import-errors').onclick = () => { $('import-errors').hidden = true; };
+$('dismiss-export-errors').onclick = () => { $('export-errors').hidden = true; };
+
+async function exportCurrent(format) {
+  modeler.get('directEditing').complete();
+  const name = exportName(current.name, format);
+  status(`${name} wird erstellt …`);
+  const blob = editorMode === 'code'
+    ? await withExportViewer(Viewer, render => render($('xml-source').value, format))
+    : await renderExport((await modeler.saveSVG()).svg, format);
+  download(blob, name);
+  status(`${name} zum Download bereitgestellt.`);
+}
+
+async function exportFolder(entry, format) {
+  $('export-errors').hidden = true;
+  status(`${entry.name} wird für den Export gelesen …`);
+  const { count, rejected, archive } = await withExportViewer(Viewer, render => exportDirectory(entry.handle, format, render,
+    (index, total, path) => status(`Export ${index}/${total}: ${path}`)));
+  if (!count && !rejected.length) { status('Keine BPMN-Dateien in diesem Ordner.'); return; }
+  if (archive) download(archive, `${entry.name}-${format}.zip`);
+  $('export-error-list').replaceChildren();
+  for (const { path, reason } of rejected) {
+    const item = document.createElement('li'); item.textContent = `${path}: ${reason}`;
+    $('export-error-list').append(item);
+  }
+  $('export-errors').hidden = !rejected.length;
+  const summary = archive ? `${count} Datei(en) als ${format.toUpperCase()} im ZIP.` : 'Keine Datei exportiert.';
+  status(rejected.length ? `${summary} ${rejected.length} übersprungen – siehe Hinweise.` : summary);
+}
 
 let menuOpener;
 function closeMenu(restoreFocus = false) {
@@ -474,6 +508,8 @@ function showFileMenu(entry, opener, x, y) {
       await refresh(); status(`${name} als Kopie erstellt.`);
     });
   } else {
+    add('Ordner als PNG exportieren (ZIP)', () => exportFolder(entry, 'png'));
+    add('Ordner als PDF exportieren (ZIP)', () => exportFolder(entry, 'pdf'));
     add('Neue BPMN-Datei hier …', async () => { selectedFolder = entry.path; await create(true); });
     add('Neuer Unterordner hier …', async () => { selectedFolder = entry.path; await create(false); });
     if (entry.path) add(expanded.has(entry.path) ? 'Ordner zuklappen' : 'Ordner aufklappen', async () => {
@@ -543,12 +579,7 @@ $('undo').onclick = () => modeler.get('commandStack').undo();
 $('redo').onclick = () => modeler.get('commandStack').redo();
 $('fit').onclick = () => modeler.get('canvas').zoom('fit-viewport');
 for (const [id, factor] of [['zoom-in', 1.2], ['zoom-out', 1 / 1.2]]) $(id).onclick = () => { const canvas = modeler.get('canvas'); canvas.zoom(Math.max(0.1, Math.min(4, canvas.zoom() * factor))); };
-$('export').onclick = () => guarded(async () => {
-  const { svg } = await modeler.saveSVG();
-  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  const link = document.createElement('a'); link.href = url; link.download = current.name.replace(/\.(bpmn|bpmn20\.xml)$/i, '') + '.svg'; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-});
+for (const format of exportFormats) $(`export-${format}`).onclick = () => guarded(() => exportCurrent(format));
 window.addEventListener('keydown', (event) => {
   if ($('shortcuts').open) return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's') { event.preventDefault(); if (current) guarded(save); }

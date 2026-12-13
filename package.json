@@ -9,6 +9,12 @@
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test"
   },
-  "dependencies": { "bpmn-js": "^18.16.0" },
-  "devDependencies": { "vite": "^7.0.0" }
+  "dependencies": {
+    "bpmn-js": "^18.16.0",
+    "fflate": "^0.8.3",
+    "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
 }

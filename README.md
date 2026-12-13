@@ -23,12 +23,18 @@ Die im Terminal angezeigte Adresse öffnen (normalerweise http://127.0.0.1:5173)
 - Links stehen `.bpmn`- und `.bpmn20.xml`-Dateien, einschließlich Unterordnern. Versteckte Ordner und `node_modules` werden übersprungen.
 - Ordner anklicken, um sie aufzuklappen und als Ziel für **+ BPMN-Datei** oder **+ Ordner** auszuwählen. Die oberste Zeile wählt den Hauptordner.
 - Datei anklicken, grafisch bearbeiten und mit **Strg+S** direkt speichern. Beschriftungen per Doppelklick ändern. Die BPMN-Werkzeuge befinden sich links auf der Zeichenfläche.
-- Rückgängig mit Strg+Z, Wiederholen mit Strg+Umschalt+Z. **Einpassen**, Zoom und **SVG exportieren** befinden sich oben.
+- Rückgängig mit Strg+Z, Wiederholen mit Strg+Umschalt+Z. **Einpassen**, Zoom und die Export-Schaltflächen befinden sich oben.
 - **↻** liest den Dateibaum nach externen Änderungen neu ein. Eine bereits geöffnete Datei wird dabei nicht neu geladen. Zum Neuladen eine andere Datei wählen und zurückwechseln, alternativ die Seite neu laden und den Ordner erneut öffnen.
 
 Änderungen werden nach einer kurzen Eingabepause automatisch gespeichert, ebenso beim Wechsel zu einer anderen Datei, beim Anlegen einer BPMN-Datei oder beim Wechsel des Workspace-Ordners. Der Wechsel erfolgt erst nach erfolgreichem Speichern. **Strg+S** bleibt verfügbar. Ungültiges XML und Schreibfehler lassen deine Änderungen im Editor erhalten. Bei externen Änderungen stoppt das automatische Speichern; **Strg+S** oder ein Dateiwechsel fragt vor dem Überschreiben nach. Löschen und Verschieben bleiben im Explorer.
 
 Beim Ausblenden oder Schließen des Fensters startet der Editor sofort einen ausstehenden Speichervorgang. Browser können beim Schließen nicht auf Dateizugriffe warten: Solange Änderungen noch nicht gespeichert sind, bleibt deshalb die Browser-Warnung aktiv. In diesem Fall das Schließen abbrechen, auf „Gespeichert“ warten bzw. den angezeigten Fehler beheben und danach erneut schließen.
+
+## Diagramme exportieren
+
+- **SVG**, **PNG** oder **PDF** oben lädt das offene Diagramm mit dem aktuellen Editorinhalt herunter. Der Export selbst speichert keine BPMN-Änderungen. PNG hat einen weißen Hintergrund; PDF bettet das Diagramm als Bild ein und passt es auf eine A4-Seite im Hoch- oder Querformat ein.
+- Im Kontextmenü des Hauptordners oder eines Unterordners erstellt **Ordner als PNG exportieren (ZIP)** bzw. **Ordner als PDF exportieren (ZIP)** eine Datei je BPMN-Datei aus dem gespeicherten Stand. Das ZIP enthält die Unterordnerstruktur relativ zum gewählten Ordner, unabhängig vom Dateifilter. Versteckte Ordner und `node_modules` werden übersprungen.
+- Nicht darstellbare Dateien werden mit Pfad und Fehler gemeldet. Die übrigen Dateien werden trotzdem exportiert. Es wird nichts hochgeladen und keine Quelldatei überschrieben.
 
 ## Dateien per Drag-and-drop importieren
 
@@ -51,7 +57,7 @@ Eine defekte Datei kannst du über das Kontextmenü direkt als XML öffnen und r
 Rechtsklick auf eine Datei oder einen Ordner öffnet das passende Menü. Alternativ den Eintrag per Tab fokussieren und **Umschalt+F10** drücken; mit Pfeiltasten navigieren, mit Enter auswählen und mit Esc schließen.
 
 - Dateien: als Diagramm oder XML öffnen, umbenennen (auch mit **F2** auf dem fokussierten Dateieintrag), vom Datenträger neu laden, unter neuem Namen duplizieren, relativen Pfad kopieren.
-- Ordner: BPMN-Datei oder Unterordner direkt darin erstellen, auf-/zuklappen, relativen Pfad kopieren.
+- Ordner: BPMN-Datei oder Unterordner direkt darin erstellen, als PNG- oder PDF-ZIP exportieren, auf-/zuklappen, relativen Pfad kopieren.
 - Beide Menüs erlauben das Aktualisieren der Dateiliste. Die oberste Ordnerzeile hat ebenfalls ein Kontextmenü.
 
 Beim Umbenennen oder Duplizieren der geöffneten Datei werden offene Änderungen zuerst gespeichert. Falls das Speichern scheitert, bleibt die Aktion aus. Vorhandene Namen werden nicht überschrieben. Die geöffnete Datei bleibt nach dem Umbenennen mit ihrer Editoransicht und Rückgängig-Historie erhalten. Für eine Änderung nur der Groß-/Kleinschreibung zuerst einen Zwischennamen verwenden. Beim Umbenennen wird eine Kopie geprüft, bevor der alte Name entfernt wird; bei Fehlern bleibt das Original erhalten und die Fehlermeldung nennt die zu prüfende Kopie. Neu laden fragt vor dem Verwerfen ungespeicherter Änderungen nach.
